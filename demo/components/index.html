@@ -1377,6 +1377,231 @@ new PaneToggle(document.querySelector('#foldDetails .wb-pane-toggle'), {
             </div>
           </div>
         </section>
+        <section class="demo-lib-component" id="side-nav" aria-labelledby="side-nav-title" hidden>
+          <h2 class="demo-lib-title" id="side-nav-title">Side navigation</h2>
+          <p class="demo-lead">
+            The main pages of a website, down the left. For files or items in a tool, use a
+            selectable list in a pane.
+          </p>
+          <div class="demo-lib-example">
+            <h3 id="side-nav-sidenav">Side navigation</h3>
+            <p>
+              Mark the current page with <code>aria-current="page"</code>. Icons, headings and
+              counts are optional.
+            </p>
+            <div class="demo-lib-live demo-lib-live-block" data-example>
+              <button class="wb-btn" type="button" id="sideNavToggle">Pages</button>
+              <div class="wb-sidenav-layout">
+                <nav class="wb-sidenav" id="sideNavPages" aria-label="Example pages">
+                  <div class="wb-sidenav-body">
+                    <ul class="wb-list">
+                      <li>
+                        <a class="wb-list-item" href="#" aria-current="page"
+                          ><svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="M4 11l8-7 8 7v9H4z"></path></svg
+                          >Home</a
+                        >
+                      </li>
+                    </ul>
+                    <h4 class="wb-pane-head">Orders</h4>
+                    <ul class="wb-list">
+                      <li>
+                        <a class="wb-list-item" href="#"
+                          ><svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="M4 5h16v14H4zM4 13h5l1 2h4l1-2h5"></path></svg
+                          >New <span class="wb-count">4</span></a
+                        >
+                      </li>
+                      <li>
+                        <a class="wb-list-item" href="#"
+                          ><svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"></path></svg
+                          >Waiting <span class="wb-count wb-count-zero">0</span></a
+                        >
+                      </li>
+                      <li>
+                        <a class="wb-list-item" href="#"
+                          ><svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="M5 12l5 5L20 7"></path></svg
+                          >Sent <span class="wb-count">12</span></a
+                        >
+                      </li>
+                    </ul>
+                    <h4 class="wb-pane-head">Shop</h4>
+                    <ul class="wb-list">
+                      <li>
+                        <a class="wb-list-item" href="#"
+                          ><svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="M4 7h16M4 12h16M4 17h10"></path></svg
+                          >Products</a
+                        >
+                      </li>
+                      <li>
+                        <a class="wb-list-item" href="#"
+                          ><svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="M4 7h9M17 7h3M15 5v4M4 17h3M11 17h9M9 15v4"></path></svg
+                          >Settings</a
+                        >
+                      </li>
+                    </ul>
+                  </div>
+                </nav>
+                <div class="wb-sidenav-content demo-lib-sidenav-page">
+                  <p>The page goes here.</p>
+                </div>
+              </div>
+            </div>
+            <pre class="demo-code wb-scroll" tabindex="0" data-code>
+new SideNav(document.getElementById('sideNavToggle'), {
+  nav: document.getElementById('sideNavPages'),
+  storageKey: 'my-site-nav',
+});</pre>
+          </div>
+          <div class="demo-lib-example">
+            <h3 id="side-nav-narrow">Narrow screens</h3>
+            <p>
+              Up to 760px wide, the button opens it over the page. A link, Escape or a tap outside
+              closes it. Change the point with <code>overlayQuery</code>.
+            </p>
+          </div>
+
+          <div class="demo-lib-example">
+            <h3 id="side-nav-rail">Icon strip and panel</h3>
+            <p>
+              The strip holds the main sections, and the panel lists what is inside the current one.
+              On narrow screens the strip moves to the bottom and <code>.wb-sidenav-row</code> turns
+              the panel into one scrolling row.
+            </p>
+            <div class="demo-lib-live demo-lib-live-block" data-example>
+              <button class="wb-btn" type="button" id="railToggle">Panel</button>
+              <div class="wb-sidenav-layout">
+                <nav class="wb-rail" aria-label="Example sections">
+                  <ul class="wb-rail-list">
+                    <li>
+                      <a class="wb-rail-item" href="#" aria-current="page"
+                        ><svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M4 5h16v14H4zM4 13h5l1 2h4l1-2h5"></path></svg
+                        >Orders <span class="wb-rail-badge">4</span></a
+                      >
+                    </li>
+                    <li>
+                      <a class="wb-rail-item" href="#"
+                        ><svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M4 7h16M4 12h16M4 17h10"></path></svg
+                        >Products</a
+                      >
+                    </li>
+                    <li>
+                      <a class="wb-rail-item" href="#"
+                        ><svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M4 7h9M17 7h3M15 5v4M4 17h3M11 17h9M9 15v4"></path></svg
+                        >Settings</a
+                      >
+                    </li>
+                  </ul>
+                </nav>
+                <nav class="wb-sidenav wb-sidenav-row" id="railPanel" aria-label="Example orders">
+                  <div class="wb-sidenav-body">
+                    <ul class="wb-list">
+                      <li><a class="wb-list-item" href="#" aria-current="page">All orders</a></li>
+                    </ul>
+                    <h4 class="wb-pane-head">To do</h4>
+                    <ul class="wb-list">
+                      <li>
+                        <a class="wb-list-item" href="#">New <span class="wb-count">4</span></a>
+                      </li>
+                      <li>
+                        <a class="wb-list-item" href="#"
+                          >Waiting <span class="wb-count wb-count-zero">0</span></a
+                        >
+                      </li>
+                    </ul>
+                  </div>
+                </nav>
+                <div class="wb-sidenav-content demo-lib-sidenav-page">
+                  <p>The page goes here.</p>
+                </div>
+              </div>
+            </div>
+            <pre class="demo-code wb-scroll" tabindex="0" data-code>
+new SideNav(document.getElementById('railToggle'), {
+  nav: document.getElementById('railPanel'),
+  overlayQuery: 'not all', // a row on narrow screens, so never over the page
+});</pre>
+          </div>
+        </section>
         <section
           class="demo-lib-component"
           id="tab-panels"

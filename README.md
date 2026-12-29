@@ -64,7 +64,7 @@ toast.success('Saved.');
 - **Content:** accordion, avatars and badges, data tables, key–value lists, keyboard keys, panes, selectable lists, status pills, summary tiles & tags.
 - **Feedback:** buttons, copy button, empty states, light / dark toggle, loading states, message bars & toasts.
 - **Forms:** checkboxes and radios, form layout, search, selects, switches & text inputs.
-- **Navigation:** breadcrumbs, in-page tabs, pagination & segmented control.
+- **Navigation:** breadcrumbs, in-page tabs, pagination, segmented control, side navigation & icon strip.
 - **Overlays:** dialogs, drawers, dropdown menus, help and info icons, popovers & tooltips.
 
 To see them all, with markup you can copy, run the demo:

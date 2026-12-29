@@ -10,6 +10,7 @@ import './toasts.js';
 import './dialog.js';
 import './light-dark.js';
 import './form-layout.js';
+import './side-nav.js';
 import './tab-panels.js';
 import './tags.js';
 import './overlays.js';

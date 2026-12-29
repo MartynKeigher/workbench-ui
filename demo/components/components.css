@@ -152,3 +152,7 @@
   color: var(--muted);
   text-transform: uppercase;
 }
+
+.demo-lib-sidenav-page {
+  padding: 14px 20px;
+}
