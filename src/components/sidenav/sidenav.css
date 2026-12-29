@@ -1,0 +1,153 @@
+/* Side navigation: grouped links down the left of a website, beside .wb-sidenav-content.
+   On narrow screens SideNav turns it into a panel that slides over the page. */
+
+.wb-sidenav-layout {
+  position: relative;
+  display: flex;
+  min-height: var(--wb-sidenav-min-height, 0);
+}
+
+.wb-sidenav-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.wb-sidenav {
+  flex: none;
+  width: var(--wb-sidenav-width, 248px);
+  border-right: 1px solid var(--line);
+  background: var(--pane);
+}
+
+.wb-sidenav[data-collapsed] {
+  display: none;
+}
+
+/* Stays in view as the page scrolls. Set --wb-sidenav-top to the height of a sticky header. */
+.wb-sidenav-body {
+  position: sticky;
+  top: var(--wb-sidenav-top, 0);
+  max-height: calc(100vh - var(--wb-sidenav-top, 0px));
+  padding: 14px 10px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Group heading, in line with the links */
+.wb-sidenav .wb-pane-head,
+.wb-sidenav .wb-pane-head:not(:first-child) {
+  margin: 18px 10px 6px;
+}
+
+.wb-sidenav .wb-pane-head:first-child {
+  margin-top: 4px;
+}
+
+.wb-sidenav .wb-list-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+}
+
+.wb-sidenav .wb-list-item svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--muted);
+}
+
+.wb-sidenav .wb-list-item[aria-current]:not([aria-current='false']) svg {
+  color: var(--accent);
+}
+
+.wb-sidenav .wb-list-item .wb-count {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Nothing in there: keep the number, drop the badge */
+.wb-sidenav .wb-list-item .wb-count-zero {
+  background: transparent;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+/* Without the script, narrow screens stack the links above the page */
+@media (max-width: 760px) {
+  .wb-sidenav-layout {
+    flex-direction: column;
+  }
+
+  .wb-sidenav:not([data-overlay]) {
+    width: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .wb-sidenav:not([data-overlay]) .wb-sidenav-body {
+    position: static;
+    max-height: none;
+  }
+}
+
+/* One scrolling row instead of a panel on narrow screens. Goes with an icon strip (rail.css). */
+@media (max-width: 760px) {
+  .wb-sidenav-row .wb-sidenav-body {
+    display: flex;
+    gap: 6px;
+    padding: 10px 12px;
+    overflow-x: auto;
+  }
+
+  .wb-sidenav-row .wb-list {
+    display: flex;
+    flex: none;
+    gap: 6px;
+  }
+
+  .wb-sidenav-row .wb-pane-head,
+  .wb-sidenav-row .wb-list-item svg {
+    display: none;
+  }
+
+  .wb-sidenav-row .wb-list-item {
+    min-height: 44px;
+    border: 1px solid var(--line);
+    white-space: nowrap;
+  }
+}
+
+/* Over the page. SideNav sets data-overlay. */
+.wb-sidenav[data-overlay] {
+  position: absolute;
+  z-index: 900;
+  inset: 0 auto 0 0;
+  width: min(300px, 84%);
+  box-shadow: var(--shadow-float);
+  animation: wb-sidenav-in 0.18s ease-out;
+}
+
+.wb-sidenav[data-overlay] .wb-list-item {
+  min-height: 44px;
+}
+
+.wb-sidenav-scrim {
+  position: absolute;
+  z-index: 899;
+  inset: 0;
+  background: rgb(0 0 0 / 45%);
+}
+
+@keyframes wb-sidenav-in {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wb-sidenav[data-overlay] {
+    animation: none;
+  }
+}

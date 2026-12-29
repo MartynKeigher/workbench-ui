@@ -20,6 +20,8 @@
 @import './components/breadcrumbs/breadcrumbs.css';
 @import './components/pagination/pagination.css';
 @import './components/segmented/segmented.css';
+@import './components/sidenav/sidenav.css';
+@import './components/sidenav/rail.css';
 @import './components/tab-panels/tab-panels.css';
 @import './components/progress/progress.css';
 @import './components/empty-state/empty-state.css';

@@ -8,6 +8,11 @@ Every release, newest first. Versions follow [semantic versioning](https://semve
 
 While the version is 0.x, a minor release may still rename things; it says so here when it does.
 
+## Unreleased
+
+- `SideNav` (`sidenav.css`, `./sidenav`): grouped links down the left of a website, with icons and counts, beside `.wb-sidenav-content`. A header button folds it away and remembers that. On screens up to 760px wide it opens over the page instead, and closes on a link, Escape or a tap outside. It stays in view as the page scrolls.
+- An icon strip (`rail.css`): `.wb-rail`, `.wb-rail-item` and `.wb-rail-badge`, for a site's main sections. Put it left of a side navigation that lists what's inside the current section. On narrow screens the strip becomes a bar along the bottom, and `.wb-sidenav-row` turns the side navigation into one scrolling row.
+
 ## 0.7.0
 
 First release.

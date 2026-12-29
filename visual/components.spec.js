@@ -151,3 +151,48 @@ test('dropdown menu: keyboard in, choose, focus back on the button', async ({ pa
   await expect(page.getByRole('menu')).toBeHidden();
   await expect(button).toBeFocused();
 });
+
+test('side navigation: folds beside the page, slides over it on a narrow screen', async ({
+  page,
+}) => {
+  await openComponent(page, 'side-nav', 'light', { paused: false });
+  const nav = page.locator('#sideNavPages');
+  const toggle = page.locator('#sideNavToggle');
+  const content = page.locator('.demo-lib-sidenav-page').first();
+  const left = () => content.evaluate((el) => el.getBoundingClientRect().left);
+
+  const beside = await left();
+  await toggle.click();
+  await expect(nav).toBeHidden();
+  expect(await left()).toBeLessThan(beside);
+  await toggle.click();
+
+  await page.setViewportSize({ width: 390, height: 800 });
+  await expect(nav).toBeHidden();
+  const closed = await left();
+  await toggle.click();
+  await expect(nav).toBeVisible();
+  await expect(nav.getByRole('link', { name: 'Home' })).toBeFocused();
+  // Over the page, not pushing it
+  expect(await left()).toBe(closed);
+  await page.keyboard.press('Escape');
+  await expect(nav).toBeHidden();
+  await expect(toggle).toBeFocused();
+});
+
+test('icon strip: moves to the bottom on a narrow screen, with the panel as a row', async ({
+  page,
+}) => {
+  await openComponent(page, 'side-nav', 'light', { paused: false });
+  const strip = page.getByRole('navigation', { name: 'Example sections' });
+  const panel = page.locator('#railPanel');
+  const [s, p] = await Promise.all([strip.boundingBox(), panel.boundingBox()]);
+  expect(p.x).toBeCloseTo(s.x + s.width, 0);
+
+  await page.setViewportSize({ width: 390, height: 800 });
+  const bar = await strip.boundingBox();
+  expect(bar.width).toBe(390);
+  expect(bar.y + bar.height).toBeCloseTo(800, 0);
+  await expect(panel).toBeVisible();
+  expect((await panel.boundingBox()).height).toBeLessThan(80);
+});

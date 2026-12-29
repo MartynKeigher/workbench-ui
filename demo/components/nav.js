@@ -34,6 +34,7 @@ export const COMPONENTS = [
   { group: 'Navigation', id: 'tab-panels', label: 'In-page tabs' },
   { group: 'Navigation', id: 'pagination', label: 'Pagination' },
   { group: 'Navigation', id: 'segmented', label: 'Segmented control' },
+  { group: 'Navigation', id: 'side-nav', label: 'Side navigation' },
   { group: 'Overlays', id: 'dialog', label: 'Dialog' },
   { group: 'Overlays', id: 'drawer', label: 'Drawer' },
   { group: 'Overlays', id: 'menu', label: 'Dropdown menu' },
